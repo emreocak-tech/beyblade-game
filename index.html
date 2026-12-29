@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyblade Turnuvası</title>
+    <style>
+        body {
+            margin: 0;
+            background: #1a1a1e;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffc864;
+            font-family: Arial, sans-serif;
+        }
+        #status {
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+        #applet {
+            width: 900px;
+            height: 700px;
+            border: 3px solid #ffc864;
+            border-radius: 8px;
+            background: #000;
+            position: relative;
+        }
+    </style>
+    <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+</head>
+<body>
+    <div id="status">Oyun yükleniyor, lütfen bekleyin...</div>
+    <div id="applet"></div>
+
+    <script>
+        (async function() {
+            const statusEl = document.getElementById('status');
+            try {
+                await cheerpjInit({ version: 17 });
+                cheerpjCreateDisplay(900, 700, document.getElementById('applet'));
+                statusEl.textContent = "Oyun başlatılıyor...";
+                // Repo adın farklıysa beyblade-game kısmını kendi repo adınla değiştir
+                await cheerpjRunJar("/app/beyblade-game/visual_son_proje.jar");
+                statusEl.style.display = "none";
+            } catch (err) {
+                console.error(err);
+                statusEl.style.color = "#ff6b6b";
+                statusEl.textContent = "Hata oluştu: " + err.message;
+            }
+        })();
+    </script>
+</body>
+</html>
